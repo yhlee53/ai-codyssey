@@ -181,30 +181,33 @@ docker exec -it vol-test2 bash -lc "cat /data/hello.txt"
 ```bash
 # Git 설정
 
-yhlee537124@c4r7s8 web % git init
+% git init
 /Users/yhlee537124/codyssey/practice/web/.git/ 안의 기존 깃 저장소를 다시 초기화했습니다
-yhlee537124@c4r7s8 web % ls
+
+% ls
 Dockerfile	site
-yhlee537124@c4r7s8 web % ls -a
+
+% ls -a
 .		..		.git		Dockerfile	site
-yhlee537124@c4r7s8 web % git add .
-yhlee537124@c4r7s8 web % git config --global user.name "yhlee53"
-yhlee537124@c4r7s8 web % git config --global user.email "yhlee53@daum.net"
-yhlee537124@c4r7s8 web % git status                                       
-yhlee537124@c4r7s8 web % git push -u origin main --force
+
+% git add .
+% git config --global user.name "yhlee53"
+% git config --global user.email "yhlee53@daum.net"
+% git push -u origin main --force
 fatal: 'origin' does not appear to be a git repository
 fatal: 리모트 저장소에서 읽을 수 없습니다
 
 올바른 접근 권한이 있는지, 그리고 저장소가 있는지
 확인하십시오.
-yhlee537124@c4r7s8 web % git remote -v
-yhlee537124@c4r7s8 web % git remote add origin https://github.com/yhlee53/ai-codyssey.git
-yhlee537124@c4r7s8 web % git remote -v                                                   
+% git remote -v
+% git remote add origin https://github.com/yhlee53/ai-codyssey.git
+% git remote -v                                                   
 origin	https://github.com/yhlee53/ai-codyssey.git (fetch)
 origin	https://github.com/yhlee53/ai-codyssey.git (push)
-yhlee537124@c4r7s8 web % git remote remove origin
-yhlee537124@c4r7s8 web % git remote -v           
-yhlee537124@c4r7s8 web % Add new SSH Key
+
+% git remote remove origin
+% git remote -v           
+% Add new SSH Key
 Title
 sshkey_codyssey
 Key type
@@ -214,7 +217,7 @@ Key
 Begins with 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'ssh-ed25519', 'sk-ecdsa-sha2-nistp256@openssh.com', or 'sk-ssh-ed25519@openssh.com'
 
 # Git 설정 SSH KEY 생성
-yhlee537124@c4r7s8 web % ssh-keygen -t ed25519 -C "yhlee53@daum.net"         
+% ssh-keygen -t ed25519 -C "yhlee53@daum.net"         
 Generating public/private ed25519 key pair.
 Enter file in which to save the key (/Users/yhlee537124/.ssh/id_ed25519): 
 Enter passphrase for "/Users/yhlee537124/.ssh/id_ed25519" (empty for no passphrase): 
