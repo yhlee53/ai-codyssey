@@ -156,6 +156,7 @@ f52dbec60b32   ubuntu       "sleep infinity"          16 hours ago     Up About 
 ## 11) 바인드 마운트 & 볼륨 영속성
 ```bash
 # 바인드 마운트 - 변경 전/후
+% docker run -d -p 8082:80 -v "$(pwd)/site":/usr/share/nginx/html --name my-web-mount my-web:1.0
 CONTAINER ID   IMAGE        COMMAND                   CREATED          STATUS             PORTS                                     NAMES
 118fd1319389   ubuntu       "sleep infinity"          35 seconds ago   Up 34 seconds                                                obs-test
 f52dbec60b32   ubuntu       "sleep infinity"          16 hours ago     Up About an hour                                             vol-test2
