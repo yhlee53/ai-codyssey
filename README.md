@@ -107,7 +107,7 @@ f52dbec60b32   ubuntu       "sleep infinity"          15 hours ago   Up 4 minute
 
 ```
 - attach / exec 차이 관찰 정리:
-
+```bash
 % docker run -d --name obs-test ubuntu sleep infinity
 
 % docker exec -it obs-test bash -lc "echo hello-from-exec"
@@ -120,6 +120,7 @@ docker attach obs-test
 
 attach로 들어가서 Ctrl+C 눌러보기 (주의: 컨테이너 종료될 수 있음)
 - 이미 실행 중인 컨테이너의 **메인 프로세스(PID 1)**에 터미널을 연결
+```
 
 ## 9) 커스텀 이미지 (Dockerfile)
 - 선택한 베이스: (예: nginx:alpine)
