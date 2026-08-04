@@ -91,6 +91,12 @@ docker ps -a
 docker logs <container_id>
 docker stats --no-stream
 
+% docker build -t my-web:1.0 .
+% docker run -d -p 8080:80 --name my-web-8080 my-web:1.0
+% docker run -d -p 8081:80 --name my-web-port8081 my-web:1.0 
+% docker run -d -p 8082:80 -v "$(pwd)/site":/usr/share/nginx/html --name my-web-mount my-web:1.0
+
+
 yhlee537124@c4r7s8 web % docker ps               
 CONTAINER ID   IMAGE        COMMAND                   CREATED        STATUS         PORTS                                     NAMES
 f52dbec60b32   ubuntu       "sleep infinity"          15 hours ago   Up 4 minutes                                             vol-test2
@@ -101,16 +107,18 @@ f52dbec60b32   ubuntu       "sleep infinity"          15 hours ago   Up 4 minute
 
 ```
 - attach / exec 차이 관찰 정리:
-docker run -d --name obs-test ubuntu sleep infinity
 
-# exec로 들어갔다 나가기 — 컨테이너 살아있는지 확인
-- 실행 중인 컨테이너 안에 새 프로세스를 하나 추가로 띄워서 그 위에서 작업
+docker run -d --name obs-test ubuntu sleep infinity
 docker exec -it obs-test bash -lc "echo hello-from-exec"
 docker ps    # obs-test 여전히 실행 중
 
-# attach로 들어가서 Ctrl+C 눌러보기 (주의: 컨테이너 종료될 수 있음)
-- 이미 실행 중인 컨테이너의 **메인 프로세스(PID 1)**에 터미널을 연결
+- exec로 들어갔다 나가기 — 컨테이너 살아있는지 확인
+실행 중인 컨테이너 안에 새 프로세스를 하나 추가로 띄워서 그 위에서 작업
+
 docker attach obs-test
+
+attach로 들어가서 Ctrl+C 눌러보기 (주의: 컨테이너 종료될 수 있음)
+- 이미 실행 중인 컨테이너의 **메인 프로세스(PID 1)**에 터미널을 연결
 
 ## 9) 커스텀 이미지 (Dockerfile)
 - 선택한 베이스: (예: nginx:alpine)
