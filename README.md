@@ -168,6 +168,7 @@ docker rm -f vol-test
 
 docker run -d --name vol-test2 -v mydata:/data ubuntu sleep infinity
 docker exec -it vol-test2 bash -lc "cat /data/hello.txt"   # 컨테이너 삭제해도 데이터 유지됨을 증명
+```
 
 ## 12) Git 설정 및 GitHub/VSCode 연동
 ```bash
