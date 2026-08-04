@@ -280,3 +280,46 @@ branch 'main' set up to track 'origin/main'.
 - 원인 가설: docker volume create mydata로 만든 named volume이 아니라, 실수로 매번 다른 익명 볼륨(-v /data)으로 마운트했을 가능성
 - 확인: docker volume ls로 확인 → mydata 볼륨과 별개로 임의 해시명의 익명 볼륨이 새로 생성되어 있는 것 발견. 실행했던 명령을 다시 보니 -v mydata:/data가 아니라 -v /data로 오타가 있었음
 - 해결/대안: docker run 명령을 -v mydata:/data로 정확히 지정해 재실행 → vol-test2에서 hello.txt 내용이 정상적으로 유지되는 것 확인. 이후 docker volume ls와 docker volume inspect mydata로 마운트 경로를 매번 재확인하는 습관을 들임
+
+## 14) 보너스 과제
+### 1) Docker Compose 기초
+```bash
+# docker-compose.yml의 기본 구조를 학습하고, 단일 서비스를 Compose로 실행한다.
+
+% docker compose version # 버젼확인
+Docker Compose version v2.40.3
+
+% docker compose up # 실행
+
+# 배움 포인트: 컨테이너 실행 명령이 “문서화된 실행 설정”으로 바뀌는 이유
+1. 재현성 — 누가 실행해도 같은 결과
+2. 협업 — 실행 방법이 파일로 공유됨 (코드 리뷰 대상이 됨)
+3. 이력 관리 — 설정 변경이 Git diff로 추적됨
+```
+
+### 2) Docker Compose 멀티 컨테이너
+
+### 3) Compose 운영 명령어 습득
+```bash
+# up, down, ps, logs를 사용해 실행/종료/상태/로그를 관리한다.
+
+docker compose up -d	  # 서비스를 백그라운드에서 실행
+docker compose ps	Compose # 서비스의 현재 상태 확인
+docker compose logs	    # 서비스에서 발생한 로그 확인
+docker compose logs -f	# 로그를 실시간으로 계속 확인
+docker compose down	    # 컨테이너와 Compose 네트워크 종료·삭제
+--tail 20	              # 로그의 가장 마지막 20줄만 확인
+
+# 배움 포인트: 운영 관점의 “상태 확인 루틴” 만들기
+up → ps(상태) → logs(원인) → curl(실제 동작) → down(정리)
+이 순서를 매번 반복
+```
+
+### 4) 환경 변수 활용
+
+Dockerfile 또는 Compose에서 환경 변수를 주입해 서버 포트/모드를 바꿔본다.
+
+
+### 5) GitHub SSH 키 설정 : 
+위의 git 설정 참조
+
