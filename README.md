@@ -258,11 +258,10 @@ To github.com:yhlee53/ai-codyssey.git
  + e8d3301...144bf80 main -> main (forced update)
 branch 'main' set up to track 'origin/main'.
 
-```
+# GitHub/VSCode 연동
 (GitHub 로그인/연동 스크린샷 링크 — 토큰/비밀번호 미노출)
-```bash
-![포스크린샷1](./docs/images/shot1.png)
 ```
+![포스크린샷1](./docs/images/shot1.png)
 
 ## 13) 트러블슈팅 (2건 이상)
 ### 문제 1
