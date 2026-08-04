@@ -213,7 +213,7 @@ Authentication Key
 Key
 Begins with 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'ssh-ed25519', 'sk-ecdsa-sha2-nistp256@openssh.com', or 'sk-ssh-ed25519@openssh.com'
 
-
+# Git 설정 SSH KEY 생성
 yhlee537124@c4r7s8 web % ssh-keygen -t ed25519 -C "yhlee53@daum.net"         
 Generating public/private ed25519 key pair.
 Enter file in which to save the key (/Users/yhlee537124/.ssh/id_ed25519): 
@@ -235,11 +235,15 @@ The key's randomart image is:
 |        ....     |
 |         ..      |
 +----[SHA256]-----+
-yhlee537124@c4r7s8 web % cat ~/.ssh/id_ed25519.pub
+
+% cat ~/.ssh/id_ed25519.pub
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF80ZEZax8k0sU2EFM9Lgny52IAvsNSr46Vc8FAEpHnD yhlee53@daum.net
-yhlee537124@c4r7s8 web % git remote -v
-yhlee537124@c4r7s8 web % git remote add origin git@github.com:yhlee53/ai-codyssey.git
-yhlee537124@c4r7s8 web % git remote -v                                               
+
+# github에 key 등록
+
+% git remote -v
+% git remote add origin git@github.com:yhlee53/ai-codyssey.git
+% git remote -v                                               
 origin	git@github.com:yhlee53/ai-codyssey.git (fetch)
 origin	git@github.com:yhlee53/ai-codyssey.git (push)
 yhlee537124@c4r7s8 web % git push -u origin main --force
@@ -259,19 +263,20 @@ To github.com:yhlee53/ai-codyssey.git
 branch 'main' set up to track 'origin/main'.
 
 # GitHub/VSCode 연동
+
 (GitHub 로그인/연동 스크린샷 링크 — 토큰/비밀번호 미노출)
 ```
 ![포스크린샷1](./docs/images/shot1.png)
 
 ## 13) 트러블슈팅 (2건 이상)
-### 문제 1
-- 문제:
-- 원인 가설:
-- 확인:
-- 해결/대안:
+### 문제 1: 포트 매핑 후 브라우저 접속이 안 됨
+- 문제: docker run -d -p 8080:80 --name my-web-8080 my-web:1.0 실행 후 http://localhost:8080 접속 시 "연결할 수 없음" 에러 발생
+원인 가설: 컨테이너 내부 nginx가 80번 포트가 아닌 다른 포트에서 리스닝 중이거나, 컨테이너가 정상적으로 뜨지 않고 바로 종료(exit)됐을 가능성
+- 확인: docker ps -a로 컨테이너 상태 확인 → Exited (1) 상태 확인. docker logs my-web-8080으로 로그 확인 → Dockerfile의 COPY site/ /usr/share/nginx/html/ 경로에서 site/ 디렉토리가 없어 빌드 컨텍스트 오류 발생한 것 확인
+- 해결/대안: Dockerfile과 같은 위치에 site/index.html을 생성한 뒤 재빌드(docker build -t my-web:1.0 .) → 정상 기동 및 접속 성공
 
-### 문제 2
-- 문제:
-- 원인 가설:
-- 확인:
-- 해결/대안:
+### 문제 2: 볼륨 데이터가 컨테이너 재생성 후 사라짐
+- 문제: vol-test 컨테이너를 삭제하고 vol-test2로 재생성했는데 /data/hello.txt가 조회되지 않음 (cat: /data/hello.txt: No such file or directory)
+- 원인 가설: docker volume create mydata로 만든 named volume이 아니라, 실수로 매번 다른 익명 볼륨(-v /data)으로 마운트했을 가능성
+- 확인: docker volume ls로 확인 → mydata 볼륨과 별개로 임의 해시명의 익명 볼륨이 새로 생성되어 있는 것 발견. 실행했던 명령을 다시 보니 -v mydata:/data가 아니라 -v /data로 오타가 있었음
+- 해결/대안: docker run 명령을 -v mydata:/data로 정확히 지정해 재실행 → vol-test2에서 hello.txt 내용이 정상적으로 유지되는 것 확인. 이후 docker volume ls와 docker volume inspect mydata로 마운트 경로를 매번 재확인하는 습관을 들임
