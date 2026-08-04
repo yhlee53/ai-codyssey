@@ -138,7 +138,8 @@ $ curl http://localhost:8080
 ```
 
 ## 10) 포트 매핑 접속 증거
-yhlee537124@c4r7s8 web % docker ps
+```bash
+% docker ps
 
 CONTAINER ID   IMAGE        COMMAND                   CREATED          STATUS             PORTS                                     NAMES
 118fd1319389   ubuntu       "sleep infinity"          35 seconds ago   Up 34 seconds                                                obs-test
@@ -146,6 +147,7 @@ f52dbec60b32   ubuntu       "sleep infinity"          16 hours ago     Up About 
 76e39e741258   my-web:1.0   "/docker-entrypoint.…"   16 hours ago     Up About an hour   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp   my-web-mount
 44c6660b3cf8   my-web:1.0   "/docker-entrypoint.…"   17 hours ago     Up About an hour   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp   my-web-port8081
 9fdf4a12f469   my-web:1.0   "/docker-entrypoint.…"   17 hours ago     Up About an hour   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   my-web-8080
+```
 
 ## 11) 바인드 마운트 & 볼륨 영속성
 ```bash
