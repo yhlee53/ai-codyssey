@@ -240,8 +240,8 @@ The key's randomart image is:
 +----[SHA256]-----+
 
 % cat ~/.ssh/id_ed25519.pub
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF80ZEZax8k0sU2EFM9Lgny52IAvsNSr46Vc8FAEpHnD yhlee53@daum.net
-
+~ 생략 ~
+ 
 # github에 key 등록
 
 % git remote -v
