@@ -157,6 +157,7 @@ f52dbec60b32   ubuntu       "sleep infinity"          16 hours ago     Up About 
 ```bash
 # 바인드 마운트 - 변경 전/후
 % docker run -d -p 8082:80 -v "$(pwd)/site":/usr/share/nginx/html --name my-web-mount my-web:1.0
+
 CONTAINER ID   IMAGE        COMMAND                   CREATED          STATUS             PORTS                                     NAMES
 118fd1319389   ubuntu       "sleep infinity"          35 seconds ago   Up 34 seconds                                                obs-test
 f52dbec60b32   ubuntu       "sleep infinity"          16 hours ago     Up About an hour                                             vol-test2
@@ -172,11 +173,14 @@ docker exec -it vol-test bash -lc "echo hi > /data/hello.txt && cat /data/hello.
 docker rm -f vol-test
 
 docker run -d --name vol-test2 -v mydata:/data ubuntu sleep infinity
-docker exec -it vol-test2 bash -lc "cat /data/hello.txt"   # 컨테이너 삭제해도 데이터 유지됨을 증명
+docker exec -it vol-test2 bash -lc "cat /data/hello.txt"   
+# 컨테이너 삭제해도 데이터 유지됨을 증명
 ```
 
 ## 12) Git 설정 및 GitHub/VSCode 연동
 ```bash
+# Git 설정
+
 yhlee537124@c4r7s8 web % git init
 /Users/yhlee537124/codyssey/practice/web/.git/ 안의 기존 깃 저장소를 다시 초기화했습니다
 yhlee537124@c4r7s8 web % ls
@@ -184,38 +188,9 @@ Dockerfile	site
 yhlee537124@c4r7s8 web % ls -a
 .		..		.git		Dockerfile	site
 yhlee537124@c4r7s8 web % git add .
-yhlee537124@c4r7s8 web % git status
-현재 브랜치 main
-
-아직 커밋이 없습니다
-
-커밋할 변경 사항:
-  (스테이지 해제하려면 "git rm --cached <파일>..."을 사용하십시오)
-	새 파일:       Dockerfile
-	새 파일:       site/index.html
-
-yhlee537124@c4r7s8 web % git commit -m "1st commit"
-[main (최상위-커밋) 144bf80] 1st commit
- Committer: yhlee53 <yhlee537124@c4r7s8.codyssey.kr>
-이름과 전자메일 주소를 사용자 이름과 호스트 이름을 이용해서
-자동으로 설정했습니다. 이 정보가 맞는지 확인하십시오. 이 메시지를
-보지 않으려면 정보를 명시적으로 설정하십시오:
-
-    git config --global user.name "내 이름"
-    git config --global user.email you@example.com
-
-이렇게 한 다음, 이 커밋에 사용한 신원 정보를 다음과 같이 해서 바꿀 수 있습니다:
-
-    git commit --amend --reset-author
-
- 2 files changed, 15 insertions(+)
- create mode 100644 Dockerfile
- create mode 100644 site/index.html
 yhlee537124@c4r7s8 web % git config --global user.name "yhlee53"
 yhlee537124@c4r7s8 web % git config --global user.email "yhlee53@daum.net"
 yhlee537124@c4r7s8 web % git status                                       
-현재 브랜치 main
-커밋할 사항 없음, 작업 폴더 깨끗함
 yhlee537124@c4r7s8 web % git push -u origin main --force
 fatal: 'origin' does not appear to be a git repository
 fatal: 리모트 저장소에서 읽을 수 없습니다
@@ -285,8 +260,9 @@ branch 'main' set up to track 'origin/main'.
 
 ```
 (GitHub 로그인/연동 스크린샷 링크 — 토큰/비밀번호 미노출)
+```bash
 ![포스크린샷1](./docs/images/shot1.png)
-
+```
 
 ## 13) 트러블슈팅 (2건 이상)
 ### 문제 1
