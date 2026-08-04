@@ -108,8 +108,9 @@ f52dbec60b32   ubuntu       "sleep infinity"          15 hours ago   Up 4 minute
 ```
 - attach / exec 차이 관찰 정리:
 
-docker run -d --name obs-test ubuntu sleep infinity
-docker exec -it obs-test bash -lc "echo hello-from-exec"
+% docker run -d --name obs-test ubuntu sleep infinity
+
+% docker exec -it obs-test bash -lc "echo hello-from-exec"
 docker ps    # obs-test 여전히 실행 중
 
 - exec로 들어갔다 나가기 — 컨테이너 살아있는지 확인
