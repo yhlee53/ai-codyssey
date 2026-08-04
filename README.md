@@ -123,12 +123,16 @@ attach로 들어가서 Ctrl+C 눌러보기 (주의: 컨테이너 종료될 수 �
 ```
 
 ## 9) 커스텀 이미지 (Dockerfile)
+
+
 - 선택한 베이스: (예: nginx:alpine)
 - 커스텀 포인트: (각 항목 목적 요약)
+```bash
 FROM nginx:alpine -- 검증된 웹 서버 베이스 이미지 사용
 LABEL org.opencontainers.image.title="my-custom-nginx"  -- 이미지 식별
 ENV APP_ENV=dev  -- 실행 환경 구분값을 컨테이너 내부확경변수로 주입
 COPY site/ /usr/share/nginx/html/  -- 내가 만든 정적 콘텐트로 교체
+```
 
 ```bash
 $ docker build -t my-web:1.0 .
